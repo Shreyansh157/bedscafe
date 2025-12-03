@@ -226,6 +226,20 @@
     <!-- Category Tabs & Product Grid-->
     <section class="flex-grow py-12">
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="max-w-md mx-auto mb-10 relative">
+          <div class="relative group">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search for beds, lockers, desks..."
+              oninput="performSearch()"
+              class="w-full bg-white border border-gray-300 text-gray-700 text-sm rounded-full py-3 pl-12 pr-4 outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-all shadow-sm"
+            />
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <i class="fas fa-search text-gray-400 group-focus-within:text-brand-gold transition-colors"></i>
+            </div>
+          </div>
+        </div>
         <div class="flex flex-wrap justify-center gap-3 md:gap-4 mb-12" id="category-filters">
           <button
             onclick="filterProducts('all')"
@@ -577,17 +591,31 @@
     <script src="products.js"></script>
 
     <script>
+      // State Variables
+      let activeCategory = "all";
+
       // --- RENDER LOGIC ---
       const grid = document.getElementById("product-grid");
       const noResults = document.getElementById("no-results");
+      const searchInput = document.getElementById("searchInput");
 
-      function renderProducts(filterCategory) {
+      function renderProducts() {
         grid.innerHTML = "";
         let count = 0;
+        const searchQuery = searchInput.value.toLowerCase().trim();
 
-        // 'products' variable comes from products.js
         products.forEach((product) => {
-          if (filterCategory === "all" || product.category === filterCategory) {
+          // 1. Check Category Match
+          const categoryMatch = activeCategory === "all" || product.category === activeCategory;
+
+          // 2. Check Search Match (Title, SKU, or Description)
+          const searchMatch =
+            product.title.toLowerCase().includes(searchQuery) ||
+            product.sku.toLowerCase().includes(searchQuery) ||
+            product.category.toLowerCase().includes(searchQuery);
+
+          // 3. Render if BOTH match
+          if (categoryMatch && searchMatch) {
             count++;
             const card = `
                         <div class="group bg-white p-4 shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer fade-in rounded-sm" onclick="openProductModal(${
@@ -617,19 +645,56 @@
           }
         });
 
+        // Handle "No Results"
         if (count === 0) {
           noResults.classList.remove("hidden");
+          noResults.innerHTML = `<p class="text-gray-400 text-lg">No products found matching "${searchQuery}" in ${
+            activeCategory === "all" ? "all categories" : activeCategory
+          }.</p>`;
         } else {
           noResults.classList.add("hidden");
         }
       }
 
-      // --- FILTER LOGIC ---
+      // --- FILTER & SEARCH HANDLERS ---
+
+      // Called when clicking tabs
       function filterProducts(category) {
+        activeCategory = category;
+
+        // Update UI buttons
         document.querySelectorAll(".filter-btn").forEach((btn) => btn.classList.remove("active"));
         event.target.classList.add("active");
-        renderProducts(category);
+
+        // Re-render
+        renderProducts();
       }
+
+      // Called when typing in search box
+      function performSearch() {
+        renderProducts();
+      }
+
+      // --- URL PARAMETER LOGIC ---
+      document.addEventListener("DOMContentLoaded", () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramCategory = urlParams.get("category");
+
+        if (paramCategory && ["beds", "almirahs", "desks", "hospital", "mattress", "racks"].includes(paramCategory)) {
+          activeCategory = paramCategory;
+
+          // Highlight correct button
+          document.querySelectorAll(".filter-btn").forEach((btn) => btn.classList.remove("active"));
+          const buttons = document.querySelectorAll(".filter-btn");
+          buttons.forEach((btn) => {
+            if (btn.getAttribute("onclick").includes(`'${paramCategory}'`)) {
+              btn.classList.add("active");
+            }
+          });
+        }
+        // Initial Render
+        renderProducts();
+      });
 
       // --- MODAL LOGIC ---
       let currentProductTitle = "";
@@ -694,36 +759,6 @@
           closeProductModal();
           closeEnquiryModal();
           closeModal();
-        }
-      });
-
-      // Init
-      // --- 6. URL PARAMETER LOGIC (New) ---
-      document.addEventListener("DOMContentLoaded", () => {
-        // 1. Get the category from the URL (e.g., ?category=beds)
-        const urlParams = new URLSearchParams(window.location.search);
-        const paramCategory = urlParams.get("category");
-
-        // 2. If a parameter exists, filter by it. Otherwise, show all.
-        if (paramCategory && ["beds", "almirahs", "desks", "hospital", "mattress", "racks"].includes(paramCategory)) {
-          // Remove 'active' class from All button
-          document.querySelectorAll(".filter-btn").forEach((btn) => btn.classList.remove("active"));
-
-          // Find the button corresponding to this category and make it active
-          // We assume buttons are in order or we search by text/onclick
-          const buttons = document.querySelectorAll(".filter-btn");
-          buttons.forEach((btn) => {
-            // Check if button onclick contains the category name
-            if (btn.getAttribute("onclick").includes(`'${paramCategory}'`)) {
-              btn.classList.add("active");
-            }
-          });
-
-          // Render the specific category
-          renderProducts(paramCategory);
-        } else {
-          // Default: Render All
-          renderProducts("all");
         }
       });
     </script>
