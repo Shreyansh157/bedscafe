@@ -82,28 +82,87 @@
     </style>
   </head>
   <body class="bg-white text-gray-800 antialiased">
-    <!-- Navbar -->
+    <!-- Navigation -->
     <nav class="sticky top-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
-          <a href="index.html" class="flex flex-col items-center group">
+          <a href="#" class="flex flex-col items-center group">
             <span class="text-3xl font-serif font-bold text-gray-900 tracking-tight group-hover:text-brand-gold transition-colors">BedsCafe</span>
             <span class="text-[10px] uppercase tracking-[0.3em] text-gray-500">Interior & Furniture</span>
           </a>
-          <div class="hidden md:flex items-center space-x-10">
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-10 h-full">
             <a href="index.html" class="text-sm font-medium uppercase tracking-wider hover:text-brand-gold transition-colors">Home</a>
             <a href="about.html" class="text-sm font-medium uppercase tracking-wider text-brand-gold transition-colors">About</a>
-            <a href="shop.html" class="text-sm font-medium uppercase tracking-wider hover:text-brand-gold transition-colors">Shop</a>
+
+            <!-- Shop Dropdown Container -->
+            <div class="relative group h-full flex items-center">
+              <!-- Main Shop Button (Clicking goes to 'All') -->
+              <a
+                href="shop.html"
+                class="text-sm font-medium uppercase tracking-wider hover:text-brand-gold transition-colors flex items-center h-full cursor-pointer"
+              >
+                Shop <i class="fas fa-chevron-down text-[8px] ml-1.5 opacity-50 group-hover:text-brand-gold transition-colors"></i>
+              </a>
+
+              <!-- Dropdown Menu (Appears on Hover) -->
+              <div
+                class="absolute top-full -left-4 w-56 bg-white shadow-xl border-t-2 border-brand-gold opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50"
+              >
+                <div class="py-2 flex flex-col">
+                  <a
+                    href="shop.html?category=beds"
+                    class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-500 hover:bg-brand-light hover:text-brand-dark transition-colors text-left border-b border-gray-50 last:border-0"
+                  >
+                    Beds
+                  </a>
+                  <a
+                    href="shop.html?category=almirahs"
+                    class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-500 hover:bg-brand-light hover:text-brand-dark transition-colors text-left border-b border-gray-50 last:border-0"
+                  >
+                    Almirahs
+                  </a>
+                  <a
+                    href="shop.html?category=desks"
+                    class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-500 hover:bg-brand-light hover:text-brand-dark transition-colors text-left border-b border-gray-50 last:border-0"
+                  >
+                    Desks & Tables
+                  </a>
+                  <a
+                    href="shop.html?category=hospital"
+                    class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-500 hover:bg-brand-light hover:text-brand-dark transition-colors text-left border-b border-gray-50 last:border-0"
+                  >
+                    Hospital Care
+                  </a>
+                  <a
+                    href="shop.html?category=mattress"
+                    class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-500 hover:bg-brand-light hover:text-brand-dark transition-colors text-left border-b border-gray-50 last:border-0"
+                  >
+                    Mattress
+                  </a>
+                  <a
+                    href="shop.html?category=racks"
+                    class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-500 hover:bg-brand-light hover:text-brand-dark transition-colors text-left border-b border-gray-50 last:border-0"
+                  >
+                    Racks & Shelves
+                  </a>
+                </div>
+              </div>
+            </div>
+
             <a href="contact.html" class="text-sm font-medium uppercase tracking-wider hover:text-brand-gold transition-colors">Contact</a>
           </div>
+
           <div class="hidden md:flex items-center">
             <button
-              onclick="openModal('General Enquiry')"
+              onclick="openEnquiryModal('General Enquiry')"
               class="border border-brand-dark px-6 py-2.5 text-xs font-bold uppercase tracking-widest hover:bg-brand-dark hover:text-white transition-all duration-300"
             >
               Get Quote
             </button>
           </div>
+
           <div class="md:hidden">
             <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-2xl text-gray-800">
               <i class="fas fa-bars"></i>
@@ -111,12 +170,36 @@
           </div>
         </div>
       </div>
-      <div id="mobile-menu" class="hidden md:hidden bg-white border-t absolute w-full left-0 shadow-lg">
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t absolute w-full left-0 shadow-lg z-40">
         <div class="flex flex-col p-6 space-y-4">
-          <a href="index.html" class="text-gray-800 font-medium">Home</a>
-          <a href="about.html" class="text-brand-gold font-medium">About</a>
-          <a href="shop.html" class="text-gray-800 font-medium">Shop</a>
-          <a href="contact.html" class="text-brand-gold font-bold">Contact</a>
+          <a href="index.html" class="text-brand-gold text-gray-800 font-medium">Home</a>
+          <a href="about.html" class="text-gray-800 font-medium">About</a>
+
+          <!-- Mobile Shop Submenu -->
+          <div class="space-y-3">
+            <a href="shop.html" class="text-gray-800 flex justify-between items-center">
+              Shop <i class="fas fa-arrow-right text-xs opacity-50"></i>
+            </a>
+            <!-- Indented Category List -->
+            <div class="pl-4 border-l border-gray-200 space-y-3 flex flex-col mt-2">
+              <a href="shop.html?category=beds" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-brand-dark">Beds</a>
+              <a href="shop.html?category=almirahs" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-brand-dark"
+                >Almirahs</a
+              >
+              <a href="shop.html?category=desks" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-brand-dark">Desks</a>
+              <a href="shop.html?category=hospital" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-brand-dark"
+                >Hospital</a
+              >
+              <a href="shop.html?category=mattress" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-brand-dark"
+                >Mattress</a
+              >
+              <a href="shop.html?category=racks" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-brand-dark">Racks</a>
+            </div>
+          </div>
+
+          <a href="contact.html" class="text-gray-800 font-medium">Contact Us</a>
         </div>
       </div>
     </nav>
@@ -275,57 +358,6 @@
       </div>
     </section>
 
-    <!-- How we work Section -->
-    <section class="py-24 bg-brand-light">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="text-center mb-16 reveal">
-          <span class="text-brand-gold font-bold uppercase tracking-widest text-xs">How We Work</span>
-          <h2 class="text-3xl font-serif text-brand-dark mt-3">From Concept to Installation</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
-          <div class="hidden md:block absolute top-8 left-0 w-full h-0.5 bg-gray-200 -z-10"></div>
-
-          <div class="text-center bg-white p-6 shadow-sm reveal">
-            <div
-              class="pb-1 w-16 h-16 mx-auto bg-brand-dark text-white rounded-full flex items-center justify-center text-xl font-serif mb-6 shadow-lg"
-            >
-              01
-            </div>
-            <h4 class="font-bold text-lg mb-2">Consultation</h4>
-            <p class="text-sm text-gray-500">Understanding your space and requirements.</p>
-          </div>
-          <div class="text-center bg-white p-6 shadow-sm reveal delay-100">
-            <div
-              class="pb-1 w-16 h-16 mx-auto bg-white border-2 border-brand-dark text-brand-dark rounded-full flex items-center justify-center text-xl font-serif mb-6"
-            >
-              02
-            </div>
-            <h4 class="font-bold text-lg mb-2">Design & Sample</h4>
-            <p class="text-sm text-gray-500">Creating 3D layouts and material samples.</p>
-          </div>
-          <div class="text-center bg-white p-6 shadow-sm reveal delay-200">
-            <div
-              class="pb-1 w-16 h-16 mx-auto bg-white border-2 border-brand-dark text-brand-dark rounded-full flex items-center justify-center text-xl font-serif mb-6"
-            >
-              03
-            </div>
-            <h4 class="font-bold text-lg mb-2">Manufacturing</h4>
-            <p class="text-sm text-gray-500">Precision manufacturing in Ghaziabad.</p>
-          </div>
-          <div class="text-center bg-white p-6 shadow-sm reveal delay-300">
-            <div
-              class="pb-1 w-16 h-16 mx-auto bg-brand-gold text-brand-dark rounded-full flex items-center justify-center text-xl font-serif mb-6 shadow-lg"
-            >
-              04
-            </div>
-            <h4 class="font-bold text-lg mb-2">Delivery</h4>
-            <p class="text-sm text-gray-500">Safe transportation and assembly.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Certificates Section -->
     <section class="py-24 bg-white border-t border-gray-100">
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
@@ -409,15 +441,14 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-brand-dark text-gray-300 py-16 border-t border-gray-800" id="contact">
+    <footer class="bg-brand-dark text-gray-300 pt-16 pb-10" id="contact">
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-8 gap-x-16 lg:gap-x-24">
             <div>
               <h4 class="text-white font-serif text-xl mb-6">BedsCafe</h4>
               <p class="text-sm text-gray-400 mb-6 leading-relaxed">
-                We are a premier manufacturer of institutional furniture, dedicated to transforming hostels, hospitals, and homes with smart, durable,
-                and aesthetic solutions.
+                Premier manufacturer of institutional furniture, dedicated to transforming spaces with smart, durable solutions.
               </p>
               <div class="space-y-3">
                 <p class="text-sm"><i class="fas fa-map-marker-alt w-6 text-brand-gold"></i> Ghaziabad, Uttar Pradesh</p>
@@ -425,6 +456,7 @@
                 <p class="text-sm"><i class="fas fa-envelope w-6 text-brand-gold"></i> info@bedscafe.com</p>
               </div>
             </div>
+
             <div>
               <h4 class="text-white font-serif text-lg mb-6">Sitemap</h4>
               <ul class="space-y-3 text-sm">
@@ -434,13 +466,14 @@
                 <li><a href="contact.html" class="hover:text-brand-gold transition-colors">Contact</a></li>
               </ul>
               <button
-                onclick="openModal('General Enquiry')"
+                onclick="openEnquiryModal('General Enquiry')"
                 class="mt-6 border border-gray-600 text-white px-6 py-2.5 text-xs font-bold uppercase tracking-widest hover:border-brand-gold hover:bg-brand-gold hover:text-brand-dark transition-all duration-300"
               >
                 Get Quote
               </button>
             </div>
           </div>
+
           <div class="h-64 bg-gray-800 rounded-lg overflow-hidden relative shadow-inner">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224096.98009516625!2d77.2519195048123!3d28.647279321303247!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cf1bb41c50fdf%3A0xe6f06fd26a7798ba!2sGhaziabad%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1709999999999!5m2!1sen!2sin"
@@ -452,16 +485,29 @@
               referrerpolicy="no-referrer-when-downgrade"
               class="filter grayscale contrast-125 opacity-80 hover:opacity-100 transition-opacity"
             ></iframe>
-            <div class="absolute bottom-4 left-4 bg-white text-brand-dark px-4 py-2 text-xs font-bold shadow-lg">Visit Our Showroom</div>
           </div>
         </div>
-        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
-          <p>© 2025 Beds Cafe Private Limited. All rights reserved.</p>
-          <div class="flex space-x-4 mt-4 md:mt-0">
-            <a href="#" class="hover:text-white"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="hover:text-white"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+
+        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col items-center justify-center">
+          <div class="flex space-x-6 mb-6">
+            <a
+              href="#"
+              class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-all duration-300 transform hover:-translate-y-1"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a
+              href="#"
+              class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-all duration-300 transform hover:-translate-y-1"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a
+              href="#"
+              class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-all duration-300 transform hover:-translate-y-1"
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
           </div>
+
+          <p class="text-xs text-gray-500 text-center">© 2025 Beds Cafe Private Limited. All rights reserved.</p>
         </div>
       </div>
     </footer>
@@ -564,6 +610,44 @@
           </form>
         </div>
       </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="fixed bottom-6 right-6 z-[999] group flex flex-col items-center">
+      <div
+        class="flex flex-col gap-4 mb-4 opacity-0 invisible translate-y-4 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 ease-out"
+      >
+        <a
+          href="https://wa.me/919910674833"
+          target="_blank"
+          class="relative w-12 h-12 bg-[#25D366] rounded-full flex items-center justify-center text-white shadow-lg hover:scale-110 transition-transform"
+        >
+          <i class="fab fa-whatsapp text-2xl"></i>
+          <span
+            class="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-white text-gray-800 text-xs font-bold px-3 py-1.5 rounded shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+          >
+            Chat on WhatsApp
+          </span>
+        </a>
+
+        <a
+          href="tel:+919910674833"
+          class="relative w-12 h-12 bg-white text-brand-dark border border-brand-dark rounded-full flex items-center justify-center shadow-lg hover:bg-brand-light hover:scale-110 transition-transform"
+        >
+          <i class="fas fa-phone-alt text-lg"></i>
+          <span
+            class="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-white text-gray-800 text-xs font-bold px-3 py-1.5 rounded shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+          >
+            Call Now
+          </span>
+        </a>
+      </div>
+
+      <button
+        class="w-16 h-16 bg-brand-dark rounded-full shadow-2xl flex items-center justify-center text-brand-gold border-2 border-brand-gold transition-all duration-300 group-hover:rotate-12 group-hover:scale-105"
+      >
+        <i class="fas fa-comment-dots text-3xl"></i>
+      </button>
     </div>
 
     <script>
