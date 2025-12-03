@@ -30,7 +30,6 @@
       body {
         font-family: "Lato", sans-serif;
       }
-
       h1,
       h2,
       h3,
@@ -39,7 +38,7 @@
         font-family: "Playfair Display", serif;
       }
 
-      /* Smooth Reveal Animation */
+      /* Animation Utilities */
       .reveal {
         opacity: 0;
         transform: translateY(30px);
@@ -48,17 +47,6 @@
       .reveal.active {
         opacity: 1;
         transform: translateY(0);
-      }
-
-      /* Image Hover Zoom */
-      .img-zoom-container {
-        overflow: hidden;
-      }
-      .img-zoom {
-        transition: transform 0.7s ease;
-      }
-      .group:hover .img-zoom {
-        transform: scale(1.1);
       }
 
       /* Custom Scrollbar */
@@ -70,6 +58,14 @@
       }
       ::-webkit-scrollbar-thumb {
         background: #c5a47e;
+      }
+
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
       }
 
       /* Modal Animation */
@@ -91,15 +87,6 @@
         transform: scale(1);
         opacity: 1;
       }
-      /* Hide scrollbar for Chrome, Safari and Opera */
-      .hide-scrollbar::-webkit-scrollbar {
-        display: none;
-      }
-      /* Hide scrollbar for IE, Edge and Firefox */
-      .hide-scrollbar {
-        -ms-overflow-style: none; /* IE and Edge */
-        scrollbar-width: none; /* Firefox */
-      }
     </style>
   </head>
   <body class="bg-white text-gray-800 antialiased">
@@ -107,31 +94,83 @@
     <nav class="sticky top-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
-          <!-- Logo -->
           <a href="#" class="flex flex-col items-center group">
             <span class="text-3xl font-serif font-bold text-gray-900 tracking-tight group-hover:text-brand-gold transition-colors">BedsCafe</span>
             <span class="text-[10px] uppercase tracking-[0.3em] text-gray-500">Interior & Furniture</span>
           </a>
 
           <!-- Desktop Menu -->
-          <div class="hidden md:flex items-center space-x-10">
-            <a href="index.html" class="text-sm font-medium uppercase tracking-wider text-brand-gold transition-colors">Home</a>
+          <div class="hidden md:flex items-center space-x-10 h-full">
+            <a href="index.html" class="text-sm font-medium uppercase tracking-wider hover:text-brand-gold transition-colors">Home</a>
             <a href="about.html" class="text-sm font-medium uppercase tracking-wider hover:text-brand-gold transition-colors">About</a>
-            <a href="shop.html" class="text-sm font-medium uppercase tracking-wider hover:text-brand-gold transition-colors">Shop</a>
+
+            <!-- Shop Dropdown Container -->
+            <div class="relative group h-full flex items-center">
+              <!-- Main Shop Button (Clicking goes to 'All') -->
+              <a
+                href="shop.html"
+                class="text-sm font-medium uppercase tracking-wider hover:text-brand-gold transition-colors flex items-center h-full cursor-pointer"
+              >
+                Shop <i class="fas fa-chevron-down text-[8px] ml-1.5 opacity-50 group-hover:text-brand-gold transition-colors"></i>
+              </a>
+
+              <!-- Dropdown Menu (Appears on Hover) -->
+              <div
+                class="absolute top-full -left-4 w-56 bg-white shadow-xl border-t-2 border-brand-gold opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50"
+              >
+                <div class="py-2 flex flex-col">
+                  <a
+                    href="shop.html?category=beds"
+                    class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-500 hover:bg-brand-light hover:text-brand-dark transition-colors text-left border-b border-gray-50 last:border-0"
+                  >
+                    Beds
+                  </a>
+                  <a
+                    href="shop.html?category=almirahs"
+                    class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-500 hover:bg-brand-light hover:text-brand-dark transition-colors text-left border-b border-gray-50 last:border-0"
+                  >
+                    Almirahs
+                  </a>
+                  <a
+                    href="shop.html?category=desks"
+                    class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-500 hover:bg-brand-light hover:text-brand-dark transition-colors text-left border-b border-gray-50 last:border-0"
+                  >
+                    Desks & Tables
+                  </a>
+                  <a
+                    href="shop.html?category=hospital"
+                    class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-500 hover:bg-brand-light hover:text-brand-dark transition-colors text-left border-b border-gray-50 last:border-0"
+                  >
+                    Hospital Care
+                  </a>
+                  <a
+                    href="shop.html?category=mattress"
+                    class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-500 hover:bg-brand-light hover:text-brand-dark transition-colors text-left border-b border-gray-50 last:border-0"
+                  >
+                    Mattress
+                  </a>
+                  <a
+                    href="shop.html?category=racks"
+                    class="px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-500 hover:bg-brand-light hover:text-brand-dark transition-colors text-left border-b border-gray-50 last:border-0"
+                  >
+                    Racks & Shelves
+                  </a>
+                </div>
+              </div>
+            </div>
+
             <a href="contact.html" class="text-sm font-medium uppercase tracking-wider hover:text-brand-gold transition-colors">Contact</a>
           </div>
 
-          <!-- CTA Button -->
           <div class="hidden md:flex items-center">
             <button
-              onclick="openModal('General Enquiry')"
+              onclick="openEnquiryModal('General Enquiry')"
               class="border border-brand-dark px-6 py-2.5 text-xs font-bold uppercase tracking-widest hover:bg-brand-dark hover:text-white transition-all duration-300"
             >
               Get Quote
             </button>
           </div>
 
-          <!-- Mobile Menu Icon -->
           <div class="md:hidden">
             <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-2xl text-gray-800">
               <i class="fas fa-bars"></i>
@@ -141,24 +180,43 @@
       </div>
 
       <!-- Mobile Menu -->
-      <div id="mobile-menu" class="hidden md:hidden bg-white border-t absolute w-full left-0 shadow-lg">
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t absolute w-full left-0 shadow-lg z-40">
         <div class="flex flex-col p-6 space-y-4">
-          <a href="index.html" class="text-gray-800 font-medium">Home</a>
+          <a href="index.html" class="text-brand-gold text-gray-800 font-medium">Home</a>
           <a href="about.html" class="text-gray-800 font-medium">About</a>
-          <a href="shop.html" class="text-gray-800 font-medium">Shop</a>
-          <a href="contact.html" class="text-brand-gold font-bold">Contact</a>
+
+          <!-- Mobile Shop Submenu -->
+          <div class="space-y-3">
+            <a href="shop.html" class="text-gray-800 flex justify-between items-center">
+              Shop <i class="fas fa-arrow-right text-xs opacity-50"></i>
+            </a>
+            <!-- Indented Category List -->
+            <div class="pl-4 border-l border-gray-200 space-y-3 flex flex-col mt-2">
+              <a href="shop.html?category=beds" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-brand-dark">Beds</a>
+              <a href="shop.html?category=almirahs" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-brand-dark"
+                >Almirahs</a
+              >
+              <a href="shop.html?category=desks" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-brand-dark">Desks</a>
+              <a href="shop.html?category=hospital" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-brand-dark"
+                >Hospital</a
+              >
+              <a href="shop.html?category=mattress" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-brand-dark"
+                >Mattress</a
+              >
+              <a href="shop.html?category=racks" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-brand-dark">Racks</a>
+            </div>
+          </div>
+
+          <a href="contact.html" class="text-gray-800 font-medium">Contact Us</a>
         </div>
       </div>
     </nav>
 
     <!-- Hero Section (Editorial Layout) -->
     <header id="home" class="relative bg-brand-light min-h-[600px] lg:h-[85vh] flex items-center overflow-hidden">
-      <!-- Background Graphic Elements -->
       <div class="absolute top-0 right-0 w-1/3 h-full bg-[#e8e6e1] hidden lg:block z-0"></div>
-
       <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full relative z-10 h-full flex items-center">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 lg:gap-0 h-full items-center">
-          <!-- Text Content -->
           <div class="order-2 lg:order-1 py-12 lg:py-0 reveal active">
             <div class="inline-block bg-brand-gold/10 text-brand-gold px-4 py-1.5 mb-6 text-xs font-bold uppercase tracking-widest">
               New Collection 2025
@@ -172,24 +230,23 @@
             </p>
             <div class="flex flex-col sm:flex-row gap-4">
               <button
+                onclick="window.location.href='shop.html'"
                 class="bg-brand-dark text-white px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors shadow-xl"
               >
-                <a href="shop.html">Explore Collections</a>
+                Explore Collections
               </button>
               <button
-                onclick="openModal('Bulk Order Enquiry')"
+                onclick="openEnquiryModal('Bulk Order Enquiry')"
                 class="border border-gray-300 bg-white text-brand-dark px-8 py-4 text-xs font-bold uppercase tracking-widest hover:border-brand-dark transition-colors"
               >
                 Bulk Enquiry
               </button>
             </div>
           </div>
-
-          <!-- Hero Image -->
           <div class="lg:ms-5 mt-6 lg:mt-0 order-1 lg:order-2 relative h-[400px] lg:h-[500px] w-full reveal active delay-200">
             <div class="absolute inset-0 bg-gray-200">
               <img
-                src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=870&auto=format&fit=crop"
                 alt="Modern Bed"
                 class="w-full h-full object-cover shadow-2xl"
               />
@@ -203,73 +260,6 @@
         </div>
       </div>
     </header>
-
-    <!-- Collections Grid (Masonry Style) -->
-    <section id="collections" class="py-24 bg-white">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="text-center mb-16 reveal">
-          <span class="text-brand-gold font-bold uppercase tracking-widest text-xs">Curated Categories</span>
-          <h2 class="text-4xl font-serif text-brand-dark mt-3">Design for Every Space</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[600px]">
-          <!-- Main Featured Item -->
-          <div
-            class="md:col-span-8 md:row-span-2 relative group overflow-hidden cursor-pointer img-zoom-container bg-gray-100"
-            onclick="window.location.href='shop.html'"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-              class="w-full h-full object-cover img-zoom opacity-90 group-hover:opacity-100"
-              alt="Bedroom"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-8">
-              <div>
-                <h3 class="text-white font-serif text-3xl mb-2">Bedroom Collection</h3>
-                <p class="text-gray-200 font-light text-sm mb-4">Elegance meets everyday comfort.</p>
-                <span class="text-white text-xs font-bold uppercase tracking-widest border-b border-white pb-1">View Series</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Secondary Item 1 -->
-          <div
-            class="md:col-span-4 md:row-span-1 relative group overflow-hidden cursor-pointer img-zoom-container bg-gray-100"
-            onclick="window.location.href='shop.html'"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-              class="w-full h-full object-cover img-zoom"
-              alt="Hospital"
-            />
-            <div class="absolute inset-0 bg-black/20 hover:bg-black/40 transition-colors flex items-center justify-center">
-              <div class="text-center bg-white/90 px-6 py-4 backdrop-blur-sm">
-                <h3 class="text-brand-dark font-serif text-xl">Hospital Care</h3>
-                <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Smart Furniture</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Secondary Item 2 -->
-          <div
-            class="md:col-span-4 md:row-span-1 relative group overflow-hidden cursor-pointer img-zoom-container bg-gray-100"
-            onclick="window.location.href='shop.html'"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1709805619372-40de3f158e83?q=80&w=895&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-              class="w-full h-full object-cover img-zoom"
-              alt="Hostel"
-            />
-            <div class="absolute inset-0 bg-black/20 hover:bg-black/40 transition-colors flex items-center justify-center">
-              <div class="text-center bg-white/90 px-6 py-4 backdrop-blur-sm">
-                <h3 class="text-brand-dark font-serif text-xl">Hostel Living</h3>
-                <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Durable Bunks</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- Category Carousel -->
     <section id="category-carousel" class="py-20 bg-white relative border-b border-gray-100">
@@ -297,8 +287,8 @@
 
       <div class="relative w-full max-w-7xl mx-auto px-6 lg:px-8">
         <div id="carouselTrack" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth hide-scrollbar pb-10">
-          <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 snap-start p-2">
-            <div class="relative group cursor-pointer h-full overflow-hidden rounded-sm" onclick="window.location.href='shop.html'">
+          <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 snap-start p-2" onclick="window.location.href='shop.html?category=beds'">
+            <div class="relative group cursor-pointer h-full overflow-hidden rounded-sm shadow-md">
               <div class="aspect-[3/4] overflow-hidden bg-gray-100 relative">
                 <img
                   src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop"
@@ -320,8 +310,8 @@
             </div>
           </div>
 
-          <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 snap-start p-2">
-            <div class="relative group cursor-pointer h-full overflow-hidden rounded-sm" onclick="window.location.href='shop.html'">
+          <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 snap-start p-2" onclick="window.location.href='shop.html?category=almirahs'">
+            <div class="relative group cursor-pointer h-full overflow-hidden rounded-sm shadow-md">
               <div class="aspect-[3/4] overflow-hidden bg-gray-100 relative">
                 <img
                   src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?q=80&w=800&auto=format&fit=crop"
@@ -343,11 +333,11 @@
             </div>
           </div>
 
-          <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 snap-start p-2">
-            <div class="relative group cursor-pointer h-full overflow-hidden rounded-sm" onclick="window.location.href='shop.html'">
+          <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 snap-start p-2" onclick="window.location.href='shop.html?category=desks'">
+            <div class="relative group cursor-pointer h-full overflow-hidden rounded-sm shadow-md">
               <div class="aspect-[3/4] overflow-hidden bg-gray-100 relative">
                 <img
-                  src="https://images.unsplash.com/photo-1581428982868-e410dd047a90?q=80&w=387&h=500&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                  src="https://images.unsplash.com/photo-1581428982868-e410dd047a90?q=80&w=400&auto=format&fit=crop"
                   class="w-full h-full object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-110"
                   alt="Desks"
                 />
@@ -355,7 +345,7 @@
                   class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent opacity-80 transition-opacity duration-500"
                 ></div>
                 <div class="absolute bottom-6 left-6 text-white transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 class="font-serif text-2xl">Desk & Tables</h3>
+                  <h3 class="font-serif text-2xl">Desks & Tables</h3>
                   <p
                     class="text-[10px] font-bold uppercase tracking-widest mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 text-brand-gold"
                   >
@@ -366,11 +356,11 @@
             </div>
           </div>
 
-          <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 snap-start p-2">
-            <div class="relative group cursor-pointer h-full overflow-hidden rounded-sm" onclick="window.location.href='shop.html'">
+          <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 snap-start p-2" onclick="window.location.href='shop.html?category=hospital'">
+            <div class="relative group cursor-pointer h-full overflow-hidden rounded-sm shadow-md">
               <div class="aspect-[3/4] overflow-hidden bg-gray-100 relative">
                 <img
-                  src="https://images.unsplash.com/photo-1512678080530-7760d81faba6?q=80&w=800&auto=format&fit=crop"
+                  src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=800&auto=format&fit=crop"
                   class="w-full h-full object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-110"
                   alt="Hospital"
                 />
@@ -389,8 +379,8 @@
             </div>
           </div>
 
-          <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 snap-start p-2">
-            <div class="relative group cursor-pointer h-full overflow-hidden rounded-sm" onclick="window.location.href='shop.html'">
+          <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 snap-start p-2" onclick="window.location.href='shop.html?category=mattress'">
+            <div class="relative group cursor-pointer h-full overflow-hidden rounded-sm shadow-md">
               <div class="aspect-[3/4] overflow-hidden bg-gray-100 relative">
                 <img
                   src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=800&auto=format&fit=crop"
@@ -412,8 +402,8 @@
             </div>
           </div>
 
-          <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 snap-start p-2">
-            <div class="relative group cursor-pointer h-full overflow-hidden rounded-sm" onclick="window.location.href='shop.html'">
+          <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/4 snap-start p-2" onclick="window.location.href='shop.html?category=racks'">
+            <div class="relative group cursor-pointer h-full overflow-hidden rounded-sm shadow-md">
               <div class="aspect-[3/4] overflow-hidden bg-gray-100 relative">
                 <img
                   src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?q=80&w=800&auto=format&fit=crop"
@@ -438,138 +428,62 @@
       </div>
     </section>
 
-    <!-- Mid-Century Banner (Like Screenshot) -->
-    <section
-      class="relative h-[500px] flex items-center justify-center bg-fixed bg-cover bg-center"
-      style="background-image: url('https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=857')"
-    >
-      <div class="absolute inset-0 bg-brand-dark/30"></div>
-      <div class="relative z-10 bg-white p-10 max-w-lg mx-4 text-center shadow-2xl reveal">
-        <span class="text-brand-gold uppercase text-xs font-bold tracking-widest mb-2 block">Spring Collection</span>
-        <h2 class="text-4xl font-serif text-brand-dark mb-4">Mid-Century Modern</h2>
-        <p class="text-gray-600 mb-8 font-light">Timeless designs that bring warmth and character to any bedroom environment.</p>
-        <button
-          onclick="window.location.href='shop.html'"
-          class="bg-brand-dark text-white px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors"
-        >
-          View Collection
-        </button>
-      </div>
-    </section>
+    <!-- Featured Category Carousel -->
+    <div id="featured-categories-container" class="bg-brand-light"></div>
 
-    <!-- Product Showcase (Refined) -->
-    <section class="py-24 bg-brand-light" id="institutional">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-gray-300 pb-6">
-          <div>
-            <h2 class="text-3xl lg:text-4xl font-serif text-brand-dark">Featured Products</h2>
-            <p class="text-gray-500 mt-2 font-light">Explore our most requested designs.</p>
+    <!-- Testimonial Section -->
+    <section class="py-24 bg-brand-dark text-white relative overflow-hidden">
+      <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+      <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+        <i class="fas fa-quote-left text-4xl text-brand-gold mb-8 opacity-50"></i>
+
+        <div id="testimonial-slider" class="relative overflow-hidden h-64 md:h-48">
+          <div class="testimonial-slide absolute inset-0 transition-all duration-700 opacity-100 translate-x-0">
+            <p class="text-xl md:text-2xl font-serif leading-relaxed mb-6">
+              "We outfitted our entire hostel block with Beds Cafe bunks. Two years later, not a single squeak or rust issue. The build quality is
+              genuinely industrial grade."
+            </p>
+            <div>
+              <h4 class="font-bold text-brand-gold uppercase tracking-wider text-sm">Rakesh Verma</h4>
+              <p class="text-gray-500 text-xs mt-1">Admin, Greenfield Institute</p>
+            </div>
           </div>
-          <div class="mt-4 md:mt-0">
-            <button
-              class="text-brand-dark font-bold uppercase text-xs tracking-widest border-b-2 border-brand-dark pb-1 hover:text-brand-gold hover:border-brand-gold transition-colors"
-              onclick="window.open('shop.html', '_blank')"
-            >
-              View All Products
-            </button>
+          <div class="testimonial-slide absolute inset-0 transition-all duration-700 opacity-0 translate-x-full">
+            <p class="text-xl md:text-2xl font-serif leading-relaxed mb-6">
+              "The customization options for our office workstations were fantastic. They matched our brand colors perfectly and delivered on time."
+            </p>
+            <div>
+              <h4 class="font-bold text-brand-gold uppercase tracking-wider text-sm">Sarah Jenkins</h4>
+              <p class="text-gray-500 text-xs mt-1">HR Manager, TechFlow Solutions</p>
+            </div>
+          </div>
+          <div class="testimonial-slide absolute inset-0 transition-all duration-700 opacity-0 translate-x-full">
+            <p class="text-xl md:text-2xl font-serif leading-relaxed mb-6">
+              "Excellent service from the factory visit to installation. The almirahs are very sturdy compared to what we saw in local markets."
+            </p>
+            <div>
+              <h4 class="font-bold text-brand-gold uppercase tracking-wider text-sm">Dr. A.K. Singh</h4>
+              <p class="text-gray-500 text-xs mt-1">City Hospital</p>
+            </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-          <!-- Product 1 -->
-          <div class="group bg-white shadow-sm hover:shadow-2xl transition-all duration-300 reveal">
-            <div class="relative overflow-hidden bg-[#f0f0f0] flex items-center justify-center">
-              <!-- Simulate Product Image -->
-              <img
-                src="https://plus.unsplash.com/premium_photo-1733760124980-d9d16c12c6b4?q=80&w=871&h=871&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&crop=crop"
-                class="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
-                alt="Bed"
-              />
-              <div class="absolute top-4 right-4">
-                <span class="bg-brand-dark text-white text-[10px] font-bold px-2 py-1 uppercase tracking-wider">Top Seller</span>
-              </div>
-            </div>
-            <div class="p-6">
-              <div class="flex justify-between items-start mb-2">
-                <h3 class="text-xl font-serif text-brand-dark">2-Tier Bunk Bed</h3>
-                <span class="text-gray-400 text-xs">BC008</span>
-              </div>
-              <p class="text-gray-500 text-sm mb-6 leading-relaxed">
-                Heavy-duty powder coated steel. 800kg capacity. Designed for maximum hostel efficiency.
-              </p>
-              <button
-                onclick="openModal('2-Tier Bunk Bed (BC008)')"
-                class="w-full border border-gray-200 py-3 text-xs font-bold uppercase tracking-widest hover:bg-brand-dark hover:text-white transition-colors"
-              >
-                Enquire Price
-              </button>
-            </div>
-          </div>
-
-          <!-- Product 2 -->
-          <div class="group bg-white shadow-sm hover:shadow-2xl transition-all duration-300 reveal delay-100">
-            <div class="relative overflow-hidden bg-[#f0f0f0] flex items-center justify-center">
-              <img
-                src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                class="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
-                alt="Bed"
-              />
-            </div>
-            <div class="p-6">
-              <div class="flex justify-between items-start mb-2">
-                <h3 class="text-xl font-serif text-brand-dark">The Loft Special</h3>
-                <span class="text-gray-400 text-xs">BCL001</span>
-              </div>
-              <p class="text-gray-500 text-sm mb-6 leading-relaxed">
-                Space-saving loft bed with integrated workstation underneath. Perfect for modern dorms.
-              </p>
-              <button
-                onclick="openModal('The Loft Special (BCL001)')"
-                class="w-full border border-gray-200 py-3 text-xs font-bold uppercase tracking-widest hover:bg-brand-dark hover:text-white transition-colors"
-              >
-                Enquire Price
-              </button>
-            </div>
-          </div>
-
-          <!-- Product 3 -->
-          <div class="group bg-white shadow-sm hover:shadow-2xl transition-all duration-300 reveal delay-200">
-            <div class="relative overflow-hidden bg-[#f0f0f0] flex items-center justify-center">
-              <img
-                src="https://m.media-amazon.com/images/I/519jiqmDEUL.jpg"
-                class="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
-                alt="Almirah"
-              />
-            </div>
-            <div class="p-6">
-              <div class="flex justify-between items-start mb-2">
-                <h3 class="text-xl font-serif text-brand-dark">Security Almirah</h3>
-                <span class="text-gray-400 text-xs">BCA002</span>
-              </div>
-              <p class="text-gray-500 text-sm mb-6 leading-relaxed">
-                Three-door steel almirah with robust locking mechanism. Rust-proof powder coating.
-              </p>
-              <button
-                onclick="openModal('Security Almirah (BCA002)')"
-                class="w-full border border-gray-200 py-3 text-xs font-bold uppercase tracking-widest hover:bg-brand-dark hover:text-white transition-colors"
-              >
-                Enquire Price
-              </button>
-            </div>
-          </div>
+        <div class="flex justify-center space-x-2 mt-8">
+          <button onclick="showSlide(0)" class="w-3 h-3 rounded-full bg-brand-gold testimonial-dot"></button>
+          <button onclick="showSlide(1)" class="w-3 h-3 rounded-full bg-gray-600 testimonial-dot"></button>
+          <button onclick="showSlide(2)" class="w-3 h-3 rounded-full bg-gray-600 testimonial-dot"></button>
         </div>
       </div>
     </section>
 
     <!-- Certificates & Trust -->
-    <section class="py-16 bg-white border-t border-gray-100">
+    <section class="pt-12 pb-16 bg-white border-t border-gray-100">
       <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-10">
+        <div class="text-center mb-8">
           <h3 class="font-serif text-2xl text-gray-900">Certified Excellence</h3>
           <p class="text-gray-500 text-sm mt-2">Adhering to global standards of manufacturing and safety.</p>
         </div>
         <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
-          <!-- Placeholders for Certificates -->
           <div class="flex flex-col items-center">
             <div class="w-16 h-16 border-2 border-brand-dark rounded-full flex items-center justify-center mb-3">
               <i class="fas fa-certificate text-2xl"></i>
@@ -598,16 +512,15 @@
       </div>
     </section>
 
-    <!-- Footer with Map (Like Screenshot) -->
-    <footer class="bg-brand-dark text-gray-300 py-16" id="contact">
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-gray-300 pt-16 pb-10" id="contact">
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-8 gap-x-16 lg:gap-x-24">
             <div>
               <h4 class="text-white font-serif text-xl mb-6">BedsCafe</h4>
               <p class="text-sm text-gray-400 mb-6 leading-relaxed">
-                We are a premier manufacturer of institutional furniture, dedicated to transforming hostels, hospitals, and homes with smart, durable,
-                and aesthetic solutions.
+                Premier manufacturer of institutional furniture, dedicated to transforming spaces with smart, durable solutions.
               </p>
               <div class="space-y-3">
                 <p class="text-sm"><i class="fas fa-map-marker-alt w-6 text-brand-gold"></i> Ghaziabad, Uttar Pradesh</p>
@@ -624,9 +537,8 @@
                 <li><a href="shop.html" class="hover:text-brand-gold transition-colors">Shop</a></li>
                 <li><a href="contact.html" class="hover:text-brand-gold transition-colors">Contact</a></li>
               </ul>
-
               <button
-                onclick="openModal('General Enquiry')"
+                onclick="openEnquiryModal('General Enquiry')"
                 class="mt-6 border border-gray-600 text-white px-6 py-2.5 text-xs font-bold uppercase tracking-widest hover:border-brand-gold hover:bg-brand-gold hover:text-brand-dark transition-all duration-300"
               >
                 Get Quote
@@ -645,197 +557,179 @@
               referrerpolicy="no-referrer-when-downgrade"
               class="filter grayscale contrast-125 opacity-80 hover:opacity-100 transition-opacity"
             ></iframe>
-            <div class="absolute bottom-4 left-4 bg-white text-brand-dark px-4 py-2 text-xs font-bold shadow-lg">Visit Our Showroom</div>
           </div>
         </div>
 
-        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
-          <p>© 2025 Beds Cafe Private Limited. All rights reserved.</p>
-          <div class="flex space-x-4 mt-4 md:mt-0">
-            <a href="#" class="hover:text-white"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="hover:text-white"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col items-center justify-center">
+          <div class="flex space-x-6 mb-6">
+            <a
+              href="#"
+              class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-all duration-300 transform hover:-translate-y-1"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a
+              href="#"
+              class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-all duration-300 transform hover:-translate-y-1"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a
+              href="#"
+              class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-all duration-300 transform hover:-translate-y-1"
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
           </div>
+
+          <p class="text-xs text-gray-500 text-center">© 2025 Beds Cafe Private Limited. All rights reserved.</p>
         </div>
       </div>
     </footer>
 
-    <!-- Enquiry Modal (Premium Style) -->
-    <div id="enquiryModal" class="fixed inset-0 z-[100] modal-backdrop flex items-center justify-center p-4">
-      <div class="absolute inset-0 bg-brand-dark/90 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
-
-      <div class="modal-content bg-white w-full max-w-4xl relative z-10 shadow-2xl overflow-hidden flex flex-col md:flex-row max-h-[90vh]">
-        <!-- Left: Image & Context -->
-        <div class="hidden md:block w-1/3 bg-gray-100 relative">
-          <img
-            src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-            class="w-full h-full object-cover"
-          />
-          <div class="absolute inset-0 bg-brand-dark/60 p-8 flex flex-col justify-end text-white">
-            <h3 class="font-serif text-2xl mb-2">Start Your Project</h3>
-            <p class="text-sm font-light text-gray-300">We provide tailored solutions for bulk orders and custom designs.</p>
-          </div>
+    <!-- Product Modal -->
+    <div id="productModal" class="fixed inset-0 z-[100] modal-backdrop flex items-center justify-center p-4">
+      <div class="absolute inset-0 bg-brand-dark/90 backdrop-blur-sm transition-opacity" onclick="closeProductModal()"></div>
+      <div class="modal-content bg-white w-full max-w-5xl relative z-10 shadow-2xl overflow-hidden rounded-sm flex flex-col md:flex-row max-h-[90vh]">
+        <button
+          onclick="closeProductModal()"
+          class="absolute top-4 right-4 z-20 w-8 h-8 flex items-center justify-center bg-white rounded-full shadow-md text-brand-dark hover:text-red-500 transition-colors"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="w-full md:w-1/2 bg-gray-100 flex items-center justify-center p-4">
+          <img id="modal-img" src="" class="max-h-[80vh] w-auto object-contain mix-blend-multiply" alt="Product Image" />
         </div>
-
-        <!-- Right: Form -->
-        <div class="w-full md:w-2/3 p-8 md:p-12 overflow-y-auto">
-          <div class="flex justify-between items-center mb-8">
-            <div>
-              <span class="text-brand-gold text-xs font-bold uppercase tracking-widest block mb-1">Enquiry For</span>
-              <h2 class="text-2xl font-serif text-brand-dark" id="modalTitle">General Enquiry</h2>
-            </div>
-            <button onclick="closeModal()" class="text-gray-400 hover:text-brand-dark transition-colors text-2xl">&times;</button>
+        <div class="w-full md:w-1/2 p-8 md:p-12 overflow-y-auto">
+          <span id="modal-category" class="text-brand-gold text-xs font-bold uppercase tracking-widest mb-2 block">Category</span>
+          <h2 id="modal-title" class="text-3xl font-serif text-brand-dark mb-2">Product Title</h2>
+          <p id="modal-code" class="text-gray-400 text-xs uppercase tracking-wider mb-6">SKU: BC-001</p>
+          <div class="prose prose-sm text-gray-500 mb-8"><p id="modal-desc">Description goes here.</p></div>
+          <div class="mb-8">
+            <h4 class="font-bold text-sm text-brand-dark uppercase tracking-wider mb-4 border-b pb-2">Specifications</h4>
+            <ul id="modal-features" class="space-y-2 text-sm text-gray-600"></ul>
           </div>
-
-          <form
-            onsubmit="event.preventDefault(); alert('Thank you. Our sales team will contact you within 24 hours.'); closeModal();"
-            class="space-y-6"
-          >
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div class="group">
-                <label
-                  class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2 group-focus-within:text-brand-gold transition-colors"
-                  >Full Name</label
-                >
-                <input
-                  type="text"
-                  class="w-full border-b border-gray-300 py-2 outline-none focus:border-brand-gold transition-colors bg-transparent"
-                  placeholder="John Doe"
-                  required
-                />
-              </div>
-              <div class="group">
-                <label
-                  class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2 group-focus-within:text-brand-gold transition-colors"
-                  >Company / Organization</label
-                >
-                <input
-                  type="text"
-                  class="w-full border-b border-gray-300 py-2 outline-none focus:border-brand-gold transition-colors bg-transparent"
-                  placeholder="Hostel Name / Hospital"
-                />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div class="group">
-                <label
-                  class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2 group-focus-within:text-brand-gold transition-colors"
-                  >Email Address</label
-                >
-                <input
-                  type="email"
-                  class="w-full border-b border-gray-300 py-2 outline-none focus:border-brand-gold transition-colors bg-transparent"
-                  placeholder="john@example.com"
-                  required
-                />
-              </div>
-              <div class="group">
-                <label
-                  class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2 group-focus-within:text-brand-gold transition-colors"
-                  >Phone Number</label
-                >
-                <input
-                  type="tel"
-                  class="w-full border-b border-gray-300 py-2 outline-none focus:border-brand-gold transition-colors bg-transparent"
-                  placeholder="+91 98765 43210"
-                  required
-                />
-              </div>
-            </div>
-
-            <div class="group">
-              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2 group-focus-within:text-brand-gold transition-colors"
-                >Project Details / Requirements</label
-              >
-              <textarea
-                rows="3"
-                class="w-full border-b border-gray-300 py-2 outline-none focus:border-brand-gold transition-colors bg-transparent resize-none"
-                placeholder="I am interested in ordering 50 units of..."
-              ></textarea>
-            </div>
-
-            <div class="pt-4">
-              <button
-                type="submit"
-                class="bg-brand-dark text-white px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors w-full md:w-auto shadow-lg"
-              >
-                Submit Request
-              </button>
-            </div>
-          </form>
+          <div class="flex flex-col gap-3">
+            <button
+              onclick="proceedToEnquiry()"
+              class="bg-brand-dark text-white px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition-colors text-center shadow-lg"
+            >
+              Request Quote / Price
+            </button>
+            <p class="text-[10px] text-gray-400 text-center">We do not sell online. Contact us for bulk pricing.</p>
+          </div>
         </div>
       </div>
     </div>
 
+    <!-- Enquiry Modal -->
+    <div id="enquiryModal" class="fixed inset-0 z-[110] modal-backdrop flex items-center justify-center p-4">
+      <div class="absolute inset-0 bg-brand-dark/95 transition-opacity" onclick="closeEnquiryModal()"></div>
+      <div class="modal-content bg-white w-full max-w-2xl relative z-10 shadow-2xl p-8 rounded-sm">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-2xl font-serif text-brand-dark">Get a Quote</h2>
+          <button onclick="closeEnquiryModal()" class="text-gray-400 hover:text-brand-dark text-2xl">×</button>
+        </div>
+        <form onsubmit="event.preventDefault(); alert('Request Sent!'); closeEnquiryModal();" class="space-y-5">
+          <div class="group">
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Product of Interest</label>
+            <input
+              type="text"
+              id="enquiry-product-name"
+              class="w-full border-b border-gray-300 py-2 font-serif text-lg text-brand-dark focus:border-brand-gold outline-none bg-gray-50"
+              readonly
+            />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="group">
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Your Name</label>
+              <input type="text" class="w-full border-b border-gray-300 py-2 focus:border-brand-gold outline-none" required />
+            </div>
+            <div class="group">
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Phone</label>
+              <input type="tel" class="w-full border-b border-gray-300 py-2 focus:border-brand-gold outline-none" required />
+            </div>
+          </div>
+          <div class="group">
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">Message</label>
+            <textarea rows="3" class="w-full border-b border-gray-300 py-2 focus:border-brand-gold outline-none resize-none"></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-brand-gold text-brand-dark font-bold uppercase text-xs py-4 tracking-widest hover:bg-brand-dark hover:text-white transition-colors"
+          >
+            Send Request
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="fixed bottom-6 right-6 z-[999] group flex flex-col items-center">
+      <div
+        class="flex flex-col gap-4 mb-4 opacity-0 invisible translate-y-4 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-300 ease-out"
+      >
+        <a
+          href="https://wa.me/919910674833"
+          target="_blank"
+          class="relative w-12 h-12 bg-[#25D366] rounded-full flex items-center justify-center text-white shadow-lg hover:scale-110 transition-transform"
+        >
+          <i class="fab fa-whatsapp text-2xl"></i>
+          <span
+            class="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-white text-gray-800 text-xs font-bold px-3 py-1.5 rounded shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+          >
+            Chat on WhatsApp
+          </span>
+        </a>
+
+        <a
+          href="tel:+919910674833"
+          class="relative w-12 h-12 bg-white text-brand-dark border border-brand-dark rounded-full flex items-center justify-center shadow-lg hover:bg-brand-light hover:scale-110 transition-transform"
+        >
+          <i class="fas fa-phone-alt text-lg"></i>
+          <span
+            class="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-white text-gray-800 text-xs font-bold px-3 py-1.5 rounded shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
+          >
+            Call Now
+          </span>
+        </a>
+      </div>
+
+      <button
+        class="w-16 h-16 bg-brand-dark rounded-full shadow-2xl flex items-center justify-center text-brand-gold border-2 border-brand-gold transition-all duration-300 group-hover:rotate-12 group-hover:scale-105"
+      >
+        <i class="fas fa-comment-dots text-3xl"></i>
+      </button>
+    </div>
+
+    <script src="products.js"></script>
+
     <script>
-      // Reveal Animation on Scroll
+      // 1. REVEAL ANIMATION
       function reveal() {
         var reveals = document.querySelectorAll(".reveal");
         for (var i = 0; i < reveals.length; i++) {
           var windowHeight = window.innerHeight;
           var elementTop = reveals[i].getBoundingClientRect().top;
-          var elementVisible = 100;
-          if (elementTop < windowHeight - elementVisible) {
+          if (elementTop < windowHeight - 100) {
             reveals[i].classList.add("active");
           }
         }
       }
       window.addEventListener("scroll", reveal);
-      // Trigger once on load
       reveal();
 
-      // Navbar Transition
-      window.addEventListener("scroll", function () {
-        const nav = document.getElementById("navbar");
-        if (window.scrollY > 50) {
-          nav.classList.add("shadow-md");
-          nav.classList.add("bg-white");
-          nav.classList.remove("bg-white/95");
-        } else {
-          nav.classList.remove("shadow-md");
-          nav.classList.add("bg-white/95");
-          nav.classList.remove("bg-white");
-        }
-      });
-
-      // Modal Logic
-      function openModal(title) {
-        document.getElementById("modalTitle").innerText = title || "General Enquiry";
-        document.getElementById("enquiryModal").classList.add("open");
-        document.body.style.overflow = "hidden"; // Prevent background scrolling
-      }
-
-      function closeModal() {
-        document.getElementById("enquiryModal").classList.remove("open");
-        document.body.style.overflow = "auto";
-      }
-
-      // Close modal on Escape
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-          closeModal();
-        }
-      });
-
+      // 2. CATEGORY CAROUSEL SCROLL (AUTO SCROLL RE-ADDED)
       document.addEventListener("DOMContentLoaded", () => {
         const track = document.getElementById("carouselTrack");
         const prevBtn = document.getElementById("prevBtn");
         const nextBtn = document.getElementById("nextBtn");
-
         let autoScroll;
 
-        // Function to handle scrolling
+        // Function to scroll
         const scrollCarousel = (direction) => {
-          // Get the exact width of one card (including the padding)
-          const itemWidth = track.firstElementChild.getBoundingClientRect().width;
-
+          const itemWidth = 320; // Approx card width + gap
           const maxScroll = track.scrollWidth - track.clientWidth;
 
           if (direction === "next") {
-            // If we are close to the end (allow small buffer of 5px for float precision)
-            if (track.scrollLeft >= maxScroll - 5) {
-              // Smoothly go back to start
+            if (track.scrollLeft >= maxScroll - 10) {
               track.scrollTo({ left: 0, behavior: "smooth" });
             } else {
               track.scrollBy({ left: itemWidth, behavior: "smooth" });
@@ -845,7 +739,6 @@
           }
         };
 
-        // Auto Rotate Logic (3.5 seconds for slower feel)
         const startAutoScroll = () => {
           autoScroll = setInterval(() => {
             scrollCarousel("next");
@@ -856,27 +749,162 @@
           clearInterval(autoScroll);
         };
 
-        // Event Listeners
+        // Button Listeners
         nextBtn.addEventListener("click", () => {
           stopAutoScroll();
           scrollCarousel("next");
           startAutoScroll();
         });
-
         prevBtn.addEventListener("click", () => {
           stopAutoScroll();
           scrollCarousel("prev");
           startAutoScroll();
         });
 
-        // Pause interaction
+        // Hover Pausing
         track.addEventListener("mouseenter", stopAutoScroll);
         track.addEventListener("mouseleave", startAutoScroll);
-        track.addEventListener("touchstart", stopAutoScroll);
-        track.addEventListener("touchend", startAutoScroll);
 
-        // Initialize
+        // Init
         startAutoScroll();
+      });
+
+      // 3. DYNAMIC FEATURED PRODUCTS (BY CATEGORY)
+      document.addEventListener("DOMContentLoaded", () => {
+        const container = document.getElementById("featured-categories-container");
+        const categories = ["beds", "almirahs", "desks", "hospital", "mattress", "racks"];
+
+        categories.forEach((cat, index) => {
+          // Filter products for this category that are marked as featured
+          const featuredItems = products.filter((p) => p.category === cat && p.featured === true);
+
+          if (featuredItems.length > 0) {
+            // Determine background color (alternate)
+            const bgClass = index % 2 === 0 ? "bg-white" : "bg-brand-light";
+
+            // Create Section HTML
+            let sectionHTML = `
+                    <section class="py-20 ${bgClass}">
+                        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                            <div class="flex justify-between items-end mb-10 reveal">
+                                <div>
+                                    <span class="text-brand-gold font-bold uppercase tracking-widest text-xs">Collection</span>
+                                    <h2 class="text-3xl font-serif text-brand-dark mt-2 capitalize">${cat === "racks" ? "Racks & Shelves" : cat}</h2>
+                                </div>
+                                <a href="shop.html?category=${cat}" class="text-xs font-bold uppercase tracking-widest border-b border-brand-dark pb-1 hover:text-brand-gold hover:border-brand-gold transition-colors">View All</a>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                `;
+
+            // Add Product Cards (Showing max 4 to fit standard screen)
+            featuredItems.slice(0, 4).forEach((product) => {
+              sectionHTML += `
+                        <div class="group bg-white p-4 shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer reveal" onclick="openProductModal(${product.id})">
+                            <div class="relative overflow-hidden aspect-[4/3] bg-gray-100 mb-4">
+                                <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 mix-blend-multiply">
+                                <div class="absolute bottom-0 left-0 bg-brand-dark text-white text-[10px] font-bold px-3 py-1 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    View Details
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-serif text-brand-dark group-hover:text-brand-gold transition-colors">${product.title}</h3>
+                                <p class="text-[10px] text-gray-400 uppercase tracking-widest mt-1">${product.sku}</p>
+                            </div>
+                        </div>
+                    `;
+            });
+
+            sectionHTML += `</div></div></section>`;
+            container.innerHTML += sectionHTML;
+          }
+        });
+      });
+
+      // 4. TESTIMONIAL CAROUSEL
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".testimonial-slide");
+      const dots = document.querySelectorAll(".testimonial-dot");
+
+      function showSlide(n) {
+        slides[currentSlide].style.opacity = "0";
+        slides[currentSlide].style.transform = "translateX(-100%)";
+        dots[currentSlide].classList.remove("bg-brand-gold");
+        dots[currentSlide].classList.add("bg-gray-600");
+
+        currentSlide = n;
+
+        slides[currentSlide].style.opacity = "1";
+        slides[currentSlide].style.transform = "translateX(0)";
+        dots[currentSlide].classList.remove("bg-gray-600");
+        dots[currentSlide].classList.add("bg-brand-gold");
+
+        // Reset others to right
+        for (let i = 0; i < slides.length; i++) {
+          if (i !== currentSlide && i !== (currentSlide === 0 ? slides.length - 1 : currentSlide - 1)) {
+            slides[i].style.transform = "translateX(100%)";
+          }
+        }
+      }
+
+      // Init Carousel
+      setInterval(() => {
+        let next = (currentSlide + 1) % slides.length;
+        showSlide(next);
+      }, 5000);
+
+      // 5. MODAL LOGIC (Shared)
+      let currentProductTitle = "";
+
+      function openProductModal(id) {
+        const product = products.find((p) => p.id === id);
+        if (!product) return;
+
+        currentProductTitle = product.title + " (" + product.sku + ")";
+        document.getElementById("modal-img").src = product.image;
+        document.getElementById("modal-category").innerText = product.category.toUpperCase();
+        document.getElementById("modal-title").innerText = product.title;
+        document.getElementById("modal-code").innerText = "SKU: " + product.sku;
+        document.getElementById("modal-desc").innerText = product.desc;
+
+        const featureList = document.getElementById("modal-features");
+        featureList.innerHTML = "";
+        product.features.forEach((f) => {
+          featureList.innerHTML += `<li class="flex items-center"><i class="fas fa-check text-brand-gold mr-3 text-xs"></i> ${f}</li>`;
+        });
+
+        document.getElementById("productModal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeProductModal() {
+        document.getElementById("productModal").classList.remove("open");
+        document.body.style.overflow = "auto";
+      }
+
+      function proceedToEnquiry() {
+        closeProductModal();
+        setTimeout(() => {
+          openEnquiryModal(currentProductTitle);
+        }, 200);
+      }
+
+      function openEnquiryModal(productName) {
+        document.getElementById("enquiry-product-name").value = productName || "General Enquiry";
+        document.getElementById("enquiryModal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeEnquiryModal() {
+        document.getElementById("enquiryModal").classList.remove("open");
+        document.body.style.overflow = "auto";
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeProductModal();
+          closeEnquiryModal();
+        }
       });
     </script>
   </body>
